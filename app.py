@@ -102,7 +102,8 @@ def gerar():
         max_output_tokens=numero(f.get("max_output_tokens"), 16384, int),
     )
     try:
-        resp = genai.Client(api_key=api_key).models.generate_content(
+        client = genai.Client(api_key=api_key)
+        resp = client.models.generate_content(
             model=modelo, contents=prompt, config=cfg
         )
     except Exception as e:
