@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aspecto Organizacional · Proposta com IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f6;--ink:#14232b;--mut:#5a6b73;--line:#cfd9db;--teal:#0b7f7a;--teal-d:#085f5b;--deep:#0b3a4a;--err:#a52a2a;--errbg:#fbeeee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "DM Sans",system-ui,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 40px}
+.hero{background:linear-gradient(135deg,var(--deep),var(--teal));color:#fff;border-radius:18px;padding:28px 28px 24px;box-shadow:0 10px 30px #0b3a4a33}
+.hero h1{margin:0 0 8px;font-size:28px;line-height:1.2}
+.hero p{margin:0 0 14px;max-width:56ch;color:#d6ecec}
+.pill{display:inline-block;border:1px solid #ffffff88;border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:500}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:18px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
+h2{margin:6px 0 6px;font-size:22px}
+.sub{margin:0;color:var(--mut)}
+label{display:block;font-weight:500;margin:16px 0 5px}
+.opt,.hint{color:var(--mut);font-weight:400;font-size:13px}
+input[type=text],input[type=password],input[type=number],textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font:inherit;color:inherit;background:#fff}
+textarea{min-height:76px;resize:vertical}
+textarea.big{min-height:170px;font-size:13px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media(max-width:700px){.slots{grid-template-columns:1fr}}
+.slot b{display:block;margin-bottom:2px}
+.slot small{display:block;color:var(--mut);margin-bottom:8px}
+.up{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:92px;padding:10px;border:2px dashed #9db3b6;border-radius:10px;background:#f8fbfb;text-align:center;cursor:pointer;font-size:13.5px;color:var(--mut);overflow-wrap:anywhere}
+.up:hover,.up.over{border-color:var(--teal);background:#eaf6f5}
+.up.ok{border-style:solid;border-color:var(--teal);background:#eaf6f5;color:var(--deep);font-weight:500}
+.up .ic{font-size:20px}
+.up input{display:none}
+.rm{border:0;background:none;color:var(--err);cursor:pointer;font-size:12.5px;text-decoration:underline;padding:2px}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:700}
+.g4{display:grid;grid-template-columns:repeat(2,1fr);gap:0 14px}
+.btn{width:100%;margin-top:20px;border:0;border-radius:10px;padding:13px;font:700 16px "DM Sans",sans-serif;background:var(--teal);color:#fff;cursor:pointer}
+.btn:hover{background:var(--teal-d)}
+.btn:disabled{background:#86a9a7;cursor:wait}
+.btn2{border:1.5px solid var(--deep);background:#fff;color:var(--deep);border-radius:8px;padding:6px 12px;font:500 13.5px "DM Sans",sans-serif;cursor:pointer}
+.btn2:hover{background:#eaf2f4}
+.msg{padding:10px 14px;border-radius:8px;margin:14px 0 0}
+.msg.err{background:var(--errbg);color:var(--err);border:1px solid #e3b9b9}
+.msg.info{background:#eaf2f4;color:var(--deep)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.tab{border:1.5px solid var(--line);background:#fff;padding:6px 14px;border-radius:8px;cursor:pointer;font:500 14px "DM Sans",sans-serif}
+.tab[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.sp{flex:1}
+.item{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;padding:10px 14px;margin:10px 0}
+.k{font-weight:700;color:var(--deep);margin-top:6px}
+.v{white-space:pre-wrap;margin:2px 0 6px}
+.out h3{margin:16px 0 4px;font-size:17px}
+.out ul{margin:2px 0 6px;padding-left:20px}
+#ed{min-height:420px;font:12.5px/1.5 ui-monospace,Consolas,monospace}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes r{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+  <h1>Aspecto Organizacional</h1>
+  <p>Organize as fontes institucionais, gere uma proposta com IA e revise as informações antes de preparar o documento final.</p>
+  <span class="pill">Regulamento Geral · Organograma · Cadeia de Valor</span>
+</div>
+
+<form id="form" autocomplete="off">
+<div class="card">
+  <div class="eyebrow">Etapa 01</div>
+  <h2>Dados da auditoria</h2>
+  <p class="sub">Informe o contexto que orientará a análise. O objeto e o objetivo podem mudar de uma auditoria para outra.</p>
+
+  <label for="objeto">Objeto da auditoria</label>
+  <textarea id="objeto" required placeholder="Descreva o objeto que será examinado..."></textarea>
+  <label for="objetivo">Objetivo da auditoria</label>
+  <textarea id="objetivo" required placeholder="O que a auditoria pretende avaliar?"></textarea>
+  <label for="contexto">Contexto complementar <span class="opt">(opcional)</span></label>
+  <textarea id="contexto" placeholder="Participantes, etapas do processo ou informações já conhecidas."></textarea>
+
+  <div class="eyebrow" style="margin-top:24px">Etapa 02 · Fontes obrigatórias</div>
+  <p class="sub">Anexe os três documentos institucionais. O Regulamento Geral é a fonte normativa prioritária.</p>
+  <div class="slots">
+    <div class="slot"><b>01 · Regulamento Geral</b><small>PDF do Regulamento</small>
+      <label class="up" data-slot="regulamento"><span class="ic">⬆</span><span class="t">Upload</span><input type="file" accept="application/pdf,.pdf"></label></div>
+    <div class="slot"><b>02 · Organograma</b><small>PDF do Organograma</small>
+      <label class="up" data-slot="organograma"><span class="ic">⬆</span><span class="t">Upload</span><input type="file" accept="application/pdf,.pdf"></label></div>
+    <div class="slot"><b>03 · Cadeia de Valor</b><small>PDF da Cadeia de Valor</small>
+      <label class="up" data-slot="cadeia"><span class="ic">⬆</span><span class="t">Upload</span><input type="file" accept="application/pdf,.pdf"></label></div>
+  </div>
+
+  <details id="adv">
+    <summary>Configurações avançadas</summary>
+    <div id="keybox">
+      <label for="key">Chave da API do Gemini <span class="hint">(usada só nesta requisição, não é salva)</span></label>
+      <input id="key" type="password" placeholder="AIza...">
+    </div>
+    <label for="proad">PROAD <span class="opt">(opcional)</span></label>
+    <input id="proad" type="text" value="4335/2024">
+    <label for="modelo">Modelo</label>
+    <input id="modelo" type="text" list="mods" value="gemini-2.5-flash">
+    <datalist id="mods"><option value="gemini-2.5-flash"><option value="gemini-2.5-pro"></datalist>
+    <label for="psis">Prompt de sistema</label>
+    <textarea id="psis" class="big">Você é um Auditor Interno Governamental especialista na elaboração da peça técnica
+"Entendimento do Objeto", no padrão das Secretarias de Auditoria do Poder Judiciário.
+Sua tarefa é redigir EXCLUSIVAMENTE o tópico "Aspecto Organizacional". O Regulamento Geral
+é a fonte normativa prioritária; use o Organograma e a Cadeia de Valor apenas como apoio
+complementar. Não invente informações que não constem nos documentos fornecidos.
+A SAÍDA TEM QUE SER EM JSON válido, sem texto introdutório e sem blocos de código Markdown.</textarea>
+    <label for="pusr">Prompt do usuário <span class="hint">(marcadores: {texto_regulamento} {texto_organograma} {texto_cadeia_valor} {objeto} {objetivo} {contexto} {proad})</span></label>
+    <textarea id="pusr" class="big">Com base estritamente nos documentos abaixo, elabore o tópico "Aspecto Organizacional"
+em JSON, com EXATAMENTE 13 artigos distintos em "unidades" e descrições iniciadas por
+"Compete à..." ou "Compete a...".
+
+TEXTO DO REGULAMENTO GERAL (fonte prioritária):
+{texto_regulamento}
+
+TEXTO DO ORGANOGRAMA:
+{texto_organograma}
+
+TEXTO DA CADEIA DE VALOR:
+{texto_cadeia_valor}
+
+PROAD: {proad}
+OBJETO DA AUDITORIA: {objeto}
+OBJETIVO: {objetivo}
+CONTEXTO COMPLEMENTAR: {contexto}</textarea>
+    <div class="g4">
+      <div><label for="temp">temperature</label><input id="temp" type="number" step="0.1" min="0" max="2" value="0"></div>
+      <div><label for="topp">top_p</label><input id="topp" type="number" step="0.05" min="0" max="1" value="0.8"></div>
+      <div><label for="topk">top_k</label><input id="topk" type="number" min="1" value="20"></div>
+      <div><label for="maxt">max_output_tokens</label><input id="maxt" type="number" min="256" value="16384"></div>
+    </div>
+  </details>
+
+  <button class="btn" id="go" type="submit">✦ Gerar proposta de Aspecto Organizacional</button>
+</div>
+</form>
+
+<div class="card" id="res" hidden aria-live="polite">
+  <div class="eyebrow">Etapa 03</div>
+  <h2>Revise a proposta</h2>
+  <p class="sub">A IA pode errar. Confira cada item com os documentos e edite na aba JSON, se precisar.</p>
+  <div id="status"></div>
+  <div class="tabs" id="tabs" hidden>
+    <button class="tab" type="button" role="tab" aria-selected="true" data-t="vis">Leitura</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-t="json">JSON editável</button>
+    <span class="sp"></span>
+    <button class="btn2" id="copy" type="button">Copiar JSON</button>
+    <button class="btn2" id="down" type="button">Baixar .json</button>
+  </div>
+  <div id="out"></div>
+</div>
+
+<footer>Ferramenta de apoio à elaboração do Aspecto Organizacional · Revisão humana necessária</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const pdfs = {}; let text = "";
+
+fetch("/api/config").then(r => r.json()).then(c => { if (c.chave_no_servidor) $("keybox").hidden = true; }).catch(() => {});
+
+/* uploads */
+document.querySelectorAll(".up").forEach(box => {
+  const slot = box.dataset.slot, inp = box.querySelector("input"), t = box.querySelector(".t"), ic = box.querySelector(".ic");
+  function set(f){
+    if (!f) return;
+    if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf"){ status("O arquivo precisa ser um PDF.", "err"); return; }
+    pdfs[slot] = f; box.classList.add("ok"); ic.textContent = "✓";
+    t.innerHTML = ""; t.append(f.name + " ");
+    const rm = document.createElement("button"); rm.type = "button"; rm.className = "rm"; rm.textContent = "remover";
+    rm.onclick = e => { e.preventDefault(); e.stopPropagation(); delete pdfs[slot]; box.classList.remove("ok"); ic.textContent = "⬆"; t.textContent = "Upload"; inp.value = ""; };
+    t.append(rm);
+  }
+  inp.onchange = () => set(inp.files[0]);
+  ["dragenter","dragover"].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.classList.add("over"); }));
+  ["dragleave","drop"].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.classList.remove("over"); }));
+  box.addEventListener("drop", e => set(e.dataTransfer.files[0]));
+});
+
+function esc(s){ const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+function status(html, cls){ $("res").hidden = false; $("status").innerHTML = html ? `<div class="msg ${cls}">${html}</div>` : ""; }
+
+/* envio */
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const falta = [["regulamento","Regulamento Geral"],["organograma","Organograma"],["cadeia","Cadeia de Valor"]].filter(([k]) => !pdfs[k]).map(x => x[1]);
+  if (falta.length){ status("Anexe o PDF de: " + falta.join(", ") + ".", "err"); $("res").scrollIntoView({behavior:"smooth"}); return; }
+  const fd = new FormData();
+  for (const k in pdfs) fd.append(k, pdfs[k], pdfs[k].name);
+  const m = {api_key:"key", modelo:"modelo", proad:"proad", objeto:"objeto", objetivo:"objetivo", contexto:"contexto",
+             prompt_sistema:"psis", prompt_usuario:"pusr", temperature:"temp", top_p:"topp", top_k:"topk", max_output_tokens:"maxt"};
+  for (const k in m) fd.append(k, $(m[k]).value);
+
+  const btn = $("go"), t0 = Date.now();
+  btn.disabled = true; $("tabs").hidden = true; $("out").innerHTML = "";
+  const tick = setInterval(() => btn.innerHTML = `<span class="spin"></span>Gerando… ${Math.round((Date.now()-t0)/1000)}s`, 500);
+  btn.innerHTML = `<span class="spin"></span>Gerando…`;
+  status("Lendo os PDFs e consultando o modelo. Pode levar de 30 a 90 segundos.", "info");
+  $("res").scrollIntoView({behavior:"smooth"});
+  try{
+    const r = await fetch("/api/gerar", {method:"POST", body:fd});
+    const j = await r.json().catch(() => ({erro:"Resposta inesperada do servidor (HTTP " + r.status + ")."}));
+    if (!r.ok){
+      status(esc(j.erro || "Erro desconhecido."), "err");
+      if (j.bruto){ text = j.bruto; $("tabs").hidden = false; show("json"); }
+      return;
+    }
+    text = JSON.stringify(j.dados, null, 2);
+    status(`Proposta gerada com <b>${esc(j.modelo)}</b> a partir de: ` + j.arquivos.map(a => esc(a.fonte) + " (" + a.paginas + " págs.)").join(", ") + ".", "info");
+    $("tabs").hidden = false; show("vis");
+  }catch(err){
+    status("Não foi possível falar com o servidor: " + esc(err.message), "err");
+  }finally{
+    clearInterval(tick); btn.disabled = false; btn.textContent = "✦ Gerar proposta de Aspecto Organizacional";
+  }
+};
+
+/* exibição */
+const lab = k => { k = String(k).replace(/_/g, " "); return k[0].toUpperCase() + k.slice(1); };
+function build(v, p){
+  if (Array.isArray(v)){
+    if (v.every(x => x === null || typeof x !== "object")){
+      const ul = document.createElement("ul");
+      v.forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.append(li); });
+      p.append(ul);
+    } else v.forEach(x => { const c = document.createElement("div"); c.className = "item"; build(x, c); p.append(c); });
+  } else if (v && typeof v === "object"){
+    for (const [k, val] of Object.entries(v)){
+      const cx = val && typeof val === "object";
+      const h = document.createElement(cx ? "h3" : "div"); if (!cx) h.className = "k";
+      h.textContent = lab(k); p.append(h);
+      if (cx) build(val, p); else { const d = document.createElement("div"); d.className = "v"; d.textContent = val; p.append(d); }
+    }
+  } else { const d = document.createElement("div"); d.className = "v"; d.textContent = v; p.append(d); }
+}
+function show(t){
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.t === t));
+  const out = $("out"); out.innerHTML = "";
+  if (t === "json"){
+    const ta = document.createElement("textarea"); ta.id = "ed"; ta.value = text; ta.spellcheck = false;
+    ta.oninput = () => text = ta.value; out.append(ta); return;
+  }
+  try{ const w = document.createElement("div"); w.className = "out"; build(JSON.parse(text), w); out.append(w); }
+  catch(e){ out.innerHTML = `<div class="msg err">O JSON está inválido (${esc(e.message)}). Corrija na aba JSON editável.</div>`; }
+}
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => show(b.dataset.t));
+$("copy").onclick = async () => {
+  try{ await navigator.clipboard.writeText(text); $("copy").textContent = "Copiado"; } catch{ $("copy").textContent = "Falhou"; }
+  setTimeout(() => $("copy").textContent = "Copiar JSON", 1500);
+};
+$("down").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text + "\n"], {type:"application/json"}));
+  a.download = "aspecto_organizacional_" + ($("proad").value.replace(/\W+/g, "_") || "proposta") + ".json";
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>
